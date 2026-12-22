@@ -1301,6 +1301,24 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 #nfc-who.in .sx-who article:nth-child(1){transition-delay:.12s}#nfc-who.in .sx-who article:nth-child(2){transition-delay:.2s}#nfc-who.in .sx-who article:nth-child(3){transition-delay:.28s}#nfc-who.in .sx-who article:nth-child(4){transition-delay:.36s}#nfc-who.in .sx-who article:nth-child(5){transition-delay:.44s}#nfc-who.in .sx-who article:nth-child(6){transition-delay:.52s}
 @media (prefers-reduced-motion:reduce){#nfc-who #sx-who,#nfc-who .sx-who article{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}}.sx-who .w6-go{display:inline-flex;align-items:center;gap:12px;padding:6px 6px 6px 26px;border-radius:999px;background:#fff;color:#1d1d1f;border:1px solid rgba(0,0,0,.12);box-shadow:0 10px 30px -14px rgba(0,0,0,.25);text-decoration:none;font-weight:500;font-size:17px;letter-spacing:-.01em;transition:background .22s,box-shadow .3s}.sx-who .w6-go:hover{background:#fff;box-shadow:0 14px 34px -12px rgba(0,0,0,.32);text-decoration:none}.sx-who .w6-go span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#1d1d1f;color:#fff}.sx-who .w6-go svg{display:block;width:18px;height:18px}.sx-who .w6 b{opacity:1}
 </style>
+<style id="final-fixes">
+/* seamless landing: no white fade / tinted layer while swiping the hero */
+.pcfade{display:none!important}
+.pcbg{background:none!important}
+/* hold on the hovering card + prices before the next section arrives */
+.story{height:650vh!important}
+section.cx{margin-top:0!important;box-shadow:0 -8px 40px -24px rgba(0,0,0,.08)!important}
+/* logos on phone */
+@media (max-width:1100px){body.tpnc #v-baskets .top .head,body.tpnc #v-cards .top .head{opacity:1!important}}
+@media (max-width:760px){
+ body.tpnc .logo-only,body.tpnh .logo-only{opacity:1!important}
+ #v-cards .top,#v-baskets .top,#v-contact .top{padding:56px 16px 0!important}
+ #v-cards .top .head{width:72px!important}
+ #v-baskets .top .head{width:76px!important}
+ #v-contact .top .logo-only{width:72px!important}
+ #v-cards .top,#v-baskets .top,#v-contact .top{z-index:6}
+}
+</style>
 </head>
 <body>
 <nav aria-label="Main"><a href="#home">Home</a><a href="#cards">Socials card</a><a href="#baskets">Baskets</a><a href="#contact">Contact us</a></nav>
@@ -1690,7 +1708,7 @@ addEventListener("scroll",function(){if(raf&&Math.abs(scrollY-cur)>4){cancelAnim
   <div class="endcta"><h2>Ready to be tapped?</h2><button class="cta cx-go" id="endBuy" type="button" data-pack="0">Choose your pack</button><style>#endBuy.cx-go:hover{text-decoration:none}</style><script>addEventListener("load",function(){setTimeout(function(){var b=document.getElementById("endBuy");if(b)b.onclick=null},50)})</script></div>
   <div class="foot3">Teepn. Tap to connect.</div>
 <style>.cx-go{cursor:pointer}.cx-go:focus-visible{outline:2px solid #0a84ff;outline-offset:3px}</style>
-<script>(function(){function go(t){var i=+t.getAttribute('data-pack')||0;var d=document.querySelectorAll('#v-cards .info .dots .dot')[i];if(d&&d.getAttribute('aria-current')!=='true')d.click();var s=document.getElementById('story');var y=s?s.getBoundingClientRect().top+window.scrollY+(s.offsetHeight-window.innerHeight)*.9:0;window.scrollTo({top:y,behavior:'smooth'});setTimeout(function(){if(Math.abs(window.scrollY-y)>40)window.scrollTo(0,y)},2200);var n=0;(function w(){n++;if(Math.abs(window.scrollY-y)<6||n>400){var c=document.querySelector('#v-cards .stage .card');if(c&&c.getAnimations)c.getAnimations({subtree:true}).forEach(function(a){a.currentTime=(t.getAttribute('data-face')==='1'?8000:0)});return}requestAnimationFrame(w)})()}document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.cx-go');if(t)go(t)});document.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var t=e.target.closest&&e.target.closest('.cx-go');if(t){e.preventDefault();go(t)}})})();</script>
+<script>(function(){function go(t){var i=+t.getAttribute('data-pack')||0;var d=document.querySelectorAll('#v-cards .info .dots .dot')[i];if(d&&d.getAttribute('aria-current')!=='true')d.click();var s=document.getElementById('story');var y=s?s.getBoundingClientRect().top+window.scrollY+(s.offsetHeight-window.innerHeight)*.9/((s.offsetHeight/window.innerHeight-1)/4.5):0;window.scrollTo({top:y,behavior:'smooth'});setTimeout(function(){if(Math.abs(window.scrollY-y)>40)window.scrollTo(0,y)},2200);var n=0;(function w(){n++;if(Math.abs(window.scrollY-y)<6||n>400){var c=document.querySelector('#v-cards .stage .card');if(c&&c.getAnimations)c.getAnimations({subtree:true}).forEach(function(a){a.currentTime=(t.getAttribute('data-face')==='1'?8000:0)});return}requestAnimationFrame(w)})()}document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.cx-go');if(t)go(t)});document.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var t=e.target.closest&&e.target.closest('.cx-go');if(t){e.preventDefault();go(t)}})})();</script>
 </div>
 </section>
 <section class="view" id="v-baskets" data-view="baskets" hidden>
@@ -1998,7 +2016,7 @@ q.innerHTML='<div class="pf"><div class="pfhd">'+back+'<span>Mr. Puri <svg viewB
 var lock=ph.querySelector(".lock"),ban=ph.querySelector(".ban"),ig=ph.querySelector(".ig"),tch=ph.querySelector(".tch"),r1=w.querySelector(".r1"),r2=w.querySelector(".r2");
 function cl(x){return Math.max(0,Math.min(1,x))}function eo(t){return 1-Math.pow(1-t,3)}function ei(t){return t*t*(3-2*t)}
 var CU=0,HB=0;addEventListener("resize",function(){CU=0;HB=0});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){CU=0;HB=0});var flat=false,tgt=.23,cur=.23,raf=0,tA=0,cA=0,tC=0,cC=0,tO=1,cO=1,cov=null,cin=null;window.__ag=.12;
-function calc(){var r=st.getBoundingClientRect(),prog=-r.top/(st.offsetHeight-innerHeight);var pr=prog;tA=cl(pr/.6);tC=0;tO=1;tgt=pr<.64?.23:.23*(1-cl((pr-.64)/.2))}
+function calc(){var r=st.getBoundingClientRect(),prog=-r.top/(st.offsetHeight-innerHeight);var KK=(st.offsetHeight/innerHeight-1)/4.5;var pr=Math.min(1,prog*KK);tA=cl(pr/.6);tC=0;tO=1;tgt=pr<.64?.23:.23*(1-cl((pr-.64)/.2))}
 function draw(g){var m=innerWidth<=760,W=innerWidth,H=innerHeight,u=(CU||(CU=parseFloat(getComputedStyle(w).fontSize))),pw=17*u;
 var on_=g>.02;if(on_!==flat){flat=on_;var cd=document.querySelector(".story .stage:not(.b) .card");if(cd){if(on_){var mt=getComputedStyle(cd).transform,ang=0;if(mt&&mt!=="none"){var v=mt.match(/matrix3d\((.+)\)/);if(v){var p=v[1].split(",").map(Number);ang=Math.atan2(p[8],p[0])*180/Math.PI}}
 cd.style.animation="none";cd.style.transition="none";cd.style.transform="rotateY("+ang+"deg)";void cd.offsetWidth;cd.style.transition="transform .9s cubic-bezier(.2,.7,.2,1)";cd.style.transform="rotateY(0deg)"}else{cd.style.transition="";cd.style.transform="";cd.style.animation=""}}}
@@ -2271,7 +2289,31 @@ function upd(){tk=0;var vh=innerHeight,top=cx.getBoundingClientRect().top;
 function req(){if(!tk)tk=requestAnimationFrame(upd)}
 addEventListener("scroll",req,{passive:true});addEventListener("resize",req);upd();
 })();
-</script></body></html>
+</script><script id="final-js">(function(){
+var st=document.getElementById("story");if(!st)return;
+function K(){return(st.offsetHeight/innerHeight-1)/4.5}
+function Y(){var r=st.offsetHeight-innerHeight,t=st.getBoundingClientRect().top+scrollY,k=K()||1;return{buy:t+r*.9/k,end:t+r}}
+window.TPN_BUYY=function(){return Y().buy};
+/* tidy stale state classes when leaving the Socials page */
+addEventListener("hashchange",function(){if(location.hash!=="#cards")document.body.classList.remove("tpnc","tpnh","tpns")});
+/* gentle snap onto the hovering card + prices */
+var tmr=0,last=scrollY,dir=0,down=false,snap=0;
+function settle(){if(down||!st.offsetHeight||location.hash.indexOf("cards")<0)return;
+ var y=scrollY,p=Y(),ih=innerHeight;if(y<p.buy-.45*ih||y>p.end)return;
+ var tg;if(y<=p.buy)tg=p.buy;else{var t=(y-p.buy)/Math.max(1,p.end-p.buy);tg=(dir>0&&t>.5)?p.end:p.buy}
+ if(Math.abs(y-tg)<4)return;snap=1;scrollTo({top:tg,behavior:"smooth"});setTimeout(function(){snap=0},900)}
+addEventListener("scroll",function(){var y=scrollY;if(Math.abs(y-last)>.5)dir=y>last?1:-1;last=y;if(snap)return;clearTimeout(tmr);tmr=setTimeout(settle,170)},{passive:true});
+addEventListener("touchstart",function(){down=true;snap=0;clearTimeout(tmr)},{passive:true});
+function up(){down=false;clearTimeout(tmr);tmr=setTimeout(settle,260)}
+addEventListener("touchend",up,{passive:true});addEventListener("touchcancel",up,{passive:true});
+/* swipe left / right to change the pack in the hovering-card section */
+var sx=0,sy=0,inB=false;
+addEventListener("touchstart",function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;var p=Y(),y=scrollY,ih=innerHeight;inB=!!st.offsetHeight&&y>p.buy-.3*ih&&y<p.end+.1*ih},{passive:true});
+addEventListener("touchend",function(e){if(!inB)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)<45||Math.abs(dx)<1.6*Math.abs(dy))return;
+ var ds=document.querySelectorAll("#v-cards .info .dots .dot");if(!ds.length)return;var c=0;for(var i=0;i<ds.length;i++)if(ds[i].getAttribute("aria-current")==="true")c=i;
+ var n=(c+(dx<0?1:-1)+ds.length)%ds.length;ds[n].click()},{passive:true});
+})();</script>
+</body></html>
 
 
 
